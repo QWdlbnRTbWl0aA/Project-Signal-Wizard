@@ -2,6 +2,7 @@ package com.psw.gateway.controller;
 
 import com.psw.common.enums.AlertSeverity;
 import com.psw.common.enums.Services;
+import com.psw.gateway.exceptions.MissingRequestContextException;
 import com.psw.gateway.model.AlertRecord;
 import com.psw.gateway.model.RequestContext;
 import com.psw.gateway.utility.ExceptionParserUtil;
@@ -17,6 +18,33 @@ public class GwExceptionHandler {
     private final ExceptionParserUtil parser;
 
     public GwExceptionHandler (ExceptionParserUtil parser) { this.parser = parser; }
+
+    @ExceptionHandler(MissingRequestContextException.class)
+    public void missingRequestContextException (MissingRequestContextException e,
+                                                HttpServletRequest request){
+        RequestContext ctx = RequestContext.builder()
+                .requestId(UUID.randomUUID())
+                .peerIp(request.getRemoteAddr())
+                .path(request.getRequestURI())
+                .method(request.getMethod())
+                .status(500)
+                .responseBody("Internal server error")
+                .startedAt(Instant.now())
+                .build();
+
+        AlertRecord alert = new AlertRecord(
+                UUID.randomUUID(),
+                ctx.getRequestId(),
+                null,
+                Instant.now(),
+                AlertSeverity.CRITICAL,
+                Services.GATEWAY,
+                "Missing request context at controller boundary",
+                parser.exceptionParser(e)
+        );
+        ctx.getAlerts().add(alert);
+        request.setAttribute("context", ctx);
+    }
 
     // Global cleanup for GW originated unexpected errors
     @ExceptionHandler(Exception.class)
