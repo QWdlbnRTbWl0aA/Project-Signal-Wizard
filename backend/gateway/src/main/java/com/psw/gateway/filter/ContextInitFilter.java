@@ -47,10 +47,9 @@ public class ContextInitFilter extends OncePerRequestFilter {
                 .build();
 
         request.setAttribute("context", ctx);
-
-        util.ipResolver(request, ctx);
-        util.headerResolver(request, ctx);
         try {
+            util.ipResolver(request, ctx);
+            util.headerResolver(request, ctx);
             filterChain.doFilter(request, response);
         } catch (Exception e) {
             ctx.setStatus(500);
@@ -66,6 +65,7 @@ public class ContextInitFilter extends OncePerRequestFilter {
                     parser.exceptionParser(e)
             ));
         } finally {
+            ctx = (RequestContext) request.getAttribute("context");
             if (ctx.getStatus() == 0) {
                 ctx.setStatus(response.getStatus());
             }
