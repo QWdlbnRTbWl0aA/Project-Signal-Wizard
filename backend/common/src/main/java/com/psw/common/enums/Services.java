@@ -5,5 +5,6 @@ public enum Services {
     IDENTITY,
     INCIDENTS,
     PROJECT,
-    GATEWAY
+    GATEWAY,
+    LOGGER
 }

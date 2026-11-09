@@ -1,5 +1,6 @@
 package com.psw.gateway.filter;
 
+import com.psw.common.enums.Services;
 import com.psw.gateway.model.AlertRecord;
 import com.psw.gateway.model.RequestContext;
 import com.psw.common.enums.AlertSeverity;
@@ -60,12 +61,11 @@ public class ContextInitFilter extends OncePerRequestFilter {
                     null,
                     Instant.now(),
                     AlertSeverity.MAJOR,
-                    "ContextInitFilter",
+                    Services.GATEWAY,
                     "Unknown exception thrown",
                     parser.exceptionParser(e)
             ));
         } finally {
-            ctx = (RequestContext) request.getAttribute("context");
             if (ctx.getStatus() == 0) {
                 ctx.setStatus(response.getStatus());
             }
