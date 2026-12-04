@@ -41,7 +41,19 @@ transport failures without requiring an incident deployment. The older three-cas
 it still requires a separately configured incident service/database and is not
 counted as verified coverage.
 
-Test-only configuration disables Spring Cloud's compatibility verifier, as the
-existing gateway setup did. These results do not certify runtime version compatibility.
+Spring Cloud's compatibility verifier uses its default behavior in both test JVMs
+and separately launched E2E services. Test configuration does not bypass the check.
 Generated model accessors are not targets for extra tests. The stale consultant
 portal is excluded from this work.
+
+## Future coverage infrastructure requirement
+
+Full JaCoCo coverage collection must include execution across module boundaries
+and in the separate service JVMs launched by E2E tests. Future infrastructure work
+must collect and aggregate those results into a report that includes shared-module
+code exercised by dependent modules and service code exercised by child processes.
+
+The current coverage profile produces per-module reports and does not instrument
+the child service JVMs. It is not a complete aggregate view of unit, integration
+and E2E execution. That limitation must remain explicit until cross-module and
+separate-process coverage collection is implemented and validated.
