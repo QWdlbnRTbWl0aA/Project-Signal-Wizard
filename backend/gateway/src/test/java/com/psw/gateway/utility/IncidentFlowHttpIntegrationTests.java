@@ -32,7 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(classes = GatewayApplication.class, properties = {
         "spring.config.name=incident-http-test",
-        "server.port=0", "spring.cloud.compatibility-verifier.enabled=false",
+        "server.port=0",
         "routes.documents=http://127.0.0.1:9"
 })
 class IncidentFlowHttpIntegrationTests {
