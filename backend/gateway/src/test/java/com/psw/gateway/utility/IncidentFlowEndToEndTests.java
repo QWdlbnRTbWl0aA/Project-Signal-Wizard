@@ -25,8 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Disabled("Requires isolated incident-service + test DB")
 @SpringBootTest(
         classes = GatewayApplication.class,
-        webEnvironment = SpringBootTest.WebEnvironment.MOCK,
-        properties = "spring.cloud.compatibility-verifier.enabled=false")
+        webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 class IncidentFlowEndToEndTests {
     private static final String MODE = System.getProperty("psw.e2e.mode", "success");
     private static final String INCIDENT_URL = System.getProperty(
